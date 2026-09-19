@@ -22,7 +22,6 @@ Projeto da disciplina **Projeto de Software** — Universidade Presbiteriana Mac
 - [[Diagramas de Sequência|N1‐Entrega‐2‐Diagramas‐de‐Sequencia]]
 - [[Diagrama de Classes de Projeto|N1‐Entrega‐2‐Diagrama‐de‐Classes‐de‐Projeto]]
 - [[Implementação e Mapeamento UML → Java|N1‐Entrega‐2‐Implementacao]]
-- [[Vídeo explicativo|N1‐Entrega‐2‐Video]] _(em breve)_
 
 #### Divisão do trabalho (Entrega 2)
 
