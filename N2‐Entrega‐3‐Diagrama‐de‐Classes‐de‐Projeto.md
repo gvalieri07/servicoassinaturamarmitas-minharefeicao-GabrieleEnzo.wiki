@@ -23,7 +23,7 @@ Dependências permitidas: `ui → controle → dominio / servico / persistencia`
 
 ## Vista 1 — Classes de domínio (projeto)
 
-![DCP – Domínio](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-1-dominio.png)
+![DCP – Domínio](https://github.com/user-attachments/assets/25178c56-f094-4f83-91a1-3b6653ddf321)
 
 **Relacionamentos**
 
@@ -197,7 +197,7 @@ Pagamento ..> CartaoCredito : mascara
 
 ## Vista 2 — Interface, controle, serviços e persistência
 
-![DCP – Controle e serviços](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-2-controle-servicos.png)
+![DCP – Controle e serviços](https://github.com/user-attachments/assets/e529702a-856f-4d5a-94db-49ed1bffec95)
 
 As classes marcadas com «domínio» estão detalhadas na Vista 1.
 
