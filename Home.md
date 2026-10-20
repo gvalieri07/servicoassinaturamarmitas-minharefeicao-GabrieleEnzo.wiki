@@ -33,8 +33,28 @@ Modelo conceitual do caso de uso: classes do domínio, atributos, associações 
 
 Os diagramas de sequência modelam os estímulos do ator e a distribuição de responsabilidades entre os objetos; o diagrama de classes de projeto consolida os métodos e relacionamentos deles derivados.
 
+
+### Cenários do caso de uso
+
+Cada cenário tem a sua própria seção, com o cenário descrito, o protótipo, o diagrama de sequência e o diagrama de classes de projeto correspondente.
+
+| # | Cenário | Passos | Fluxo alternativo |
+|---|---|---|---|
+| 1 | [[Identificação do assinante|Cenario‐1‐Identificacao‐do‐Assinante]] | 1–4 | FA1 — código inválido / 3 tentativas |
+| 2 | [[Seleção do plano e preferências|Cenario‐2‐Plano‐e‐Preferencias]] | 5–9 | — |
+| 3 | [[Montagem do pedido|Cenario‐3‐Montagem‐do‐Pedido]] | 10–19 | FA2 — limite do plano excedido |
+| 4 | [[Endereço de entrega|Cenario‐4‐Endereco‐de‐Entrega]] | 20–23 | — |
+| 5 | [[Pagamento e confirmação|Cenario‐5‐Pagamento‐e‐Confirmacao]] | 24–31 | FA3 — pagamento não autorizado / desistência |
+
+### Visões consolidadas
 - ➡️ **[[Diagramas de Sequência|N2‐Entrega‐3‐Diagramas‐de‐Sequencia]]** — DS1 a DS5, com os fluxos alternativos FA1, FA2 e FA3
 - ➡️ **[[Diagrama de Classes de Projeto|N2‐Entrega‐3‐Diagrama‐de‐Classes‐de‐Projeto]]** — camadas, métodos, navegabilidade e rastreabilidade a partir do domínio
+
+---
+
+## Autoavaliação
+
+➡️ **[[Checklist de Autoavaliação|Checklist‐de‐Autoavaliacao]]** — uma cópia preenchida por cenário, com as evidências linkadas.
 
 ---
 
