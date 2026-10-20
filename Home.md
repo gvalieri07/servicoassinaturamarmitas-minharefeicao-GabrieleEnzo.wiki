@@ -2,7 +2,7 @@
 
 Projeto da disciplina **Projeto de Software** — Universidade Presbiteriana Mackenzie — Profa. Ana Claudia Rossi.
 
-**Caso de uso:** Assinar Plano de Refeições
+**Caso de uso:** Assinar Plano de Refeições  
 **Ator principal:** Assinante · **Ator secundário:** Operadora de Cartão de Crédito
 
 ## Grupo
@@ -12,23 +12,44 @@ Projeto da disciplina **Projeto de Software** — Universidade Presbiteriana Mac
 | Gabriel Valieri dos Santos | 10736421 |
 | Enzo Bueno Nichimura | 10737959 |
 
-## N1
+---
 
-### Entrega 1 — Protótipo (Sequência de Telas) e Lista de Classes Candidatas
+## N1 · Entrega 1 — Protótipo (sequência de telas) e classes candidatas
+
 - [Protótipo no Figma](https://www.figma.com/make/oHlOanAmn6In1dbohiY7C5/Minha-Refei%C3%A7%C3%A3o---App-de-Marmitas?t=ONGFybpxDoXELOW5-20&fullscreen=1)
 - [Vídeo explicativo](https://youtu.be/PXIiA1WybWY)
 
-### Entrega 2 — Especificação do Modelo (Diagramas e Implementação)
-- [[Diagramas de Sequência|N1‐Entrega‐2‐Diagramas‐de‐Sequencia]]
-- [[Diagrama de Classes de Projeto|N1‐Entrega‐2‐Diagrama‐de‐Classes‐de‐Projeto]]
-- [[Implementação e Mapeamento UML → Java|N1‐Entrega‐2‐Implementacao]]
+---
 
-#### Divisão do trabalho (Entrega 2)
+## N1 · Entrega 2 — Diagrama de Classes de Domínio
+
+Modelo conceitual do caso de uso: classes do domínio, atributos, associações (nome, sentido de leitura e multiplicidades), composição, agregação, classe associativa e generalização.
+
+➡️ **[[Diagrama de Classes de Domínio|N1‐Entrega‐2‐Diagrama‐de‐Classes‐de‐Dominio]]**
+
+---
+
+## N2 · Entrega 3 — Diagrama de Sequência e Diagrama de Classes de Projeto
+
+Os diagramas de sequência modelam os estímulos do ator e a distribuição de responsabilidades entre os objetos; o diagrama de classes de projeto consolida os métodos e relacionamentos deles derivados.
+
+- ➡️ **[[Diagramas de Sequência|N2‐Entrega‐3‐Diagramas‐de‐Sequencia]]** — DS1 a DS5, com os fluxos alternativos FA1, FA2 e FA3
+- ➡️ **[[Diagrama de Classes de Projeto|N2‐Entrega‐3‐Diagrama‐de‐Classes‐de‐Projeto]]** — camadas, métodos, navegabilidade e rastreabilidade a partir do domínio
+
+---
+
+## Material complementar
+
+- [[Implementação e Mapeamento UML → Java|N1‐Entrega‐2‐Implementacao]]
+- [[Vídeo|N1‐Entrega‐2‐Video]]
+- Código-fonte e instruções de compilação: [README do repositório](https://github.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo#readme)
+
+---
+
+## Divisão do trabalho
 
 | Integrante | Responsabilidades |
 |---|---|
-| Gabriel Valieri dos Santos | DS1, DS2 e DS3; classes `CodigoConfirmacao`, `Assinante`, `Cardapio`, `ItemCardapio`, `Pedido`, `ItemPedido`; tela de console |
+| Gabriel Valieri dos Santos | Diagrama de Classes de Domínio; DS1, DS2 e DS3; classes `CodigoConfirmacao`, `Assinante`, `Cardapio`, `ItemCardapio`, `Pedido`, `ItemPedido`; tela de console |
 | Enzo Bueno Nichimura | DS4 e DS5; Diagrama de Classes de Projeto; `Assinatura`, `Pagamento`, `CartaoCredito`, serviços (SMS, Operadora, Protocolo), repositórios e testes |
 | Ambos | Revisão dos modelos, controlador `AssinarPlanoController`, README e Wiki |
-
-Código-fonte e instruções de compilação: [README do repositório](https://github.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo#readme).
