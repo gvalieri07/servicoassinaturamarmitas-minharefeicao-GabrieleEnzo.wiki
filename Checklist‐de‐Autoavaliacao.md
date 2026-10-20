@@ -8,6 +8,8 @@
 
 **Link da Wiki:** <https://github.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/wiki>
 
+**Checklist em Word (5 cópias preenchidas):** [baixar o .docx](https://github.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/raw/main/docs/Checklist_Autoavaliacao_PREENCHIDO.docx) — mesmo conteúdo desta página, no formato original do instrumento.
+
 Conforme a instrução do checklist, há **uma cópia preenchida para cada cenário de caso de uso**. Cada linha de evidência aponta para a seção exata da Wiki.
 
 ---
