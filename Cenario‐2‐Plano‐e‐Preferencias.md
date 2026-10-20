@@ -31,7 +31,7 @@ Telas deste cenário, na ordem: **Escolha do plano → Confirmação do plano �
 
 ## 3. Diagrama de Sequência
 
-![DS2 – Selecionar plano e registrar preferências](https://github.com/user-attachments/assets/107010ec-c4b9-470f-ae6c-a54b2912ac50)
+![DS2 – Selecionar plano e registrar preferências](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/ds2-plano-preferencias.png)
 
 **Como o diagrama responde ao cenário**
 
@@ -43,7 +43,7 @@ Telas deste cenário, na ordem: **Escolha do plano → Confirmação do plano �
 
 ## 4. Diagrama de Classes de Projeto
 
-![DCP – Cenário 2](https://github.com/user-attachments/assets/5b985087-f442-4fb6-88ce-6d000ea37007)
+![DCP – Cenário 2](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-cenario2.png)
 
 **Classes de projeto novas identificadas neste cenário**
 
