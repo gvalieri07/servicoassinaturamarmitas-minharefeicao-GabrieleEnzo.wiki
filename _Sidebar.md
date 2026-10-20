@@ -9,10 +9,20 @@
 **N1 · Entrega 2**
 - [[Classes de Domínio|N1‐Entrega‐2‐Diagrama‐de‐Classes‐de‐Dominio]]
 
-**N2 · Entrega 3**
+**Cenários (N2 · Entrega 3)**
+- [[1 — Identificação do assinante|Cenario‐1‐Identificacao‐do‐Assinante]]
+- [[2 — Plano e preferências|Cenario‐2‐Plano‐e‐Preferencias]]
+- [[3 — Montagem do pedido|Cenario‐3‐Montagem‐do‐Pedido]]
+- [[4 — Endereço de entrega|Cenario‐4‐Endereco‐de‐Entrega]]
+- [[5 — Pagamento e confirmação|Cenario‐5‐Pagamento‐e‐Confirmacao]]
+
+**Visões consolidadas**
 - [[Diagramas de Sequência|N2‐Entrega‐3‐Diagramas‐de‐Sequencia]]
 - [[Classes de Projeto|N2‐Entrega‐3‐Diagrama‐de‐Classes‐de‐Projeto]]
 
 **Complementar**
 - [[Implementação|N1‐Entrega‐2‐Implementacao]]
 - [[Vídeo da Entrega|N1‐Entrega‐2‐Video]]
+
+**Autoavaliação**
+- [[Checklist|Checklist‐de‐Autoavaliacao]]
