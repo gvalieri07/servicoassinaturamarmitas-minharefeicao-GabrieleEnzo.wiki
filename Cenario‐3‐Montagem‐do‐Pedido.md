@@ -41,7 +41,7 @@ Telas deste cenário, na ordem: **Pratos principais → Acompanhamentos → Sobr
 
 ## 3. Diagrama de Sequência
 
-![DS3 – Selecionar pratos, acompanhamentos e sobremesas](https://github.com/user-attachments/assets/0411ffbb-15ba-4795-97e1-7d88323de666)
+![DS3 – Selecionar pratos, acompanhamentos e sobremesas](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/ds3-selecao-refeicoes.png)
 
 **Como o diagrama responde ao cenário**
 
@@ -53,7 +53,7 @@ Telas deste cenário, na ordem: **Pratos principais → Acompanhamentos → Sobr
 
 ## 4. Diagrama de Classes de Projeto
 
-![DCP – Cenário 3](https://github.com/user-attachments/assets/d3925665-d3f1-46f9-ab6d-f1222e30345c)
+![DCP – Cenário 3](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-cenario3.png)
 
 **Classes de projeto novas identificadas neste cenário**
 
