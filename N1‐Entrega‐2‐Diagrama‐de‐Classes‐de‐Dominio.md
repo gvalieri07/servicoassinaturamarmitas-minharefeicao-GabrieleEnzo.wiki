@@ -10,6 +10,11 @@ Seguindo o roteiro da disciplina, o diagrama **não contém métodos, controlado
 
 ## Diagrama
 
+![Diagrama de Classes de Domínio](https://github.com/user-attachments/assets/d41a0dad-d20c-4eac-bdeb-7ea08600298e)
+
+<details>
+<summary>Código-fonte do diagrama (Mermaid)</summary>
+
 ```mermaid
 classDiagram
 direction TB
@@ -104,6 +109,8 @@ ItemCardapio <|-- PratoPrincipal
 ItemCardapio <|-- Acompanhamento
 ItemCardapio <|-- Sobremesa
 ```
+
+</details>
 
 > **Classe associativa:** `ItemPedido` é a classe associativa da associação **Pedido ─ ItemCardapio**.
 > Ela existe porque o atributo `quantidade` não pertence nem ao pedido nem ao item do cardápio, e sim ao *vínculo* entre os dois (o mesmo item pode ser escolhido por vários pedidos, cada um com a sua quantidade).
