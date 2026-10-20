@@ -40,7 +40,7 @@ Telas deste cenário, na ordem: **Pagamento com cartão → Revisão da assinatu
 
 ## 3. Diagrama de Sequência
 
-![DS5 – Efetuar pagamento e confirmar assinatura](https://github.com/user-attachments/assets/a3b04451-1ea4-479d-ab2c-b28d4923c052)
+![DS5 – Efetuar pagamento e confirmar assinatura](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/ds5-pagamento.png)
 
 **Como o diagrama responde ao cenário**
 
@@ -52,7 +52,7 @@ Telas deste cenário, na ordem: **Pagamento com cartão → Revisão da assinatu
 
 ## 4. Diagrama de Classes de Projeto
 
-![DCP – Cenário 5](https://github.com/user-attachments/assets/751ca20b-06bc-4922-acd4-41f2ccdcae23)
+![DCP – Cenário 5](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-cenario5.png)
 
 **Classes de projeto novas identificadas neste cenário**
 
