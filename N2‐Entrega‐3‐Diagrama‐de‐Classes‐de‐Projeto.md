@@ -380,6 +380,66 @@ Cada método abaixo existe porque uma mensagem foi trocada em algum diagrama de 
 
 ---
 
+## Diagramas de Classes de Projeto por cenário
+
+O enunciado pede um diagrama de classes de projeto **correspondente a cada cenário de caso de uso**. As vistas 1 e 2 acima mostram o sistema inteiro; abaixo estão os recortes de cada cenário, contendo apenas as classes que trocam mensagens no diagrama de sequência correspondente, já com os métodos ali identificados.
+
+| Cenário | Diagrama de sequência | Passos | Classes de projeto introduzidas |
+|---|---|---|---|
+| 1 — Identificação do assinante | DS1 | 1–4 + FA1 | `ServicoSMS`, `ServicoSMSSimulado`, `RepositorioAssinantes` |
+| 2 — Seleção de plano e preferências | DS2 | 5–9 | `RepositorioPlanos` |
+| 3 — Montagem do pedido | DS3 | 10–19 + FA2 | `Cardapio` *(collection)* |
+| 4 — Endereço de entrega | DS4 | 20–23 | `RepositorioAssinaturas` |
+| 5 — Pagamento e confirmação | DS5 | 24–31 + FA3 | `OperadoraCartao`, `RespostaAutorizacao`, `GeradorProtocolo`, `ConfirmacaoAssinatura` |
+
+
+### Cenário 1 — Identificação do assinante
+
+*Corresponde ao diagrama de sequência **DS1***
+
+![Identificação do assinante](https://github.com/user-attachments/assets/c43f34e7-7c9b-4f0a-9027-a6aa2293a8ea)
+
+O controlador recebe os estímulos `informarCelular` e `validarCodigo` e distribui: quem decide sobre o código é o próprio `CodigoConfirmacao` (Information Expert), que encapsula `tentativasInvalidas` e lança `TentativasEsgotadasException` na terceira falha. O envio de SMS passa pela interface `ServicoSMS`, de modo que trocar a implementação simulada por uma real não afeta nenhuma outra classe (Protected Variations).
+
+
+### Cenário 2 — Seleção de plano e registro de preferências
+
+*Corresponde ao diagrama de sequência **DS2***
+
+![Seleção de plano e registro de preferências](https://github.com/user-attachments/assets/5b985087-f442-4fb6-88ce-6d000ea37007)
+
+A `Assinatura` é criada pelo controlador e, por ser quem compõe o pedido, é ela quem instancia o `Pedido` (Creator). Os valores categóricos viram enumerações: `Periodicidade`, `PreferenciaAlimentar` e `StatusAssinatura`. O construtor de `Assinatura` consulta `isCelularVerificado()`, o que impede pular a etapa anterior.
+
+
+### Cenário 3 — Montagem do pedido
+
+*Corresponde ao diagrama de sequência **DS3***
+
+![Montagem do pedido](https://github.com/user-attachments/assets/d3925665-d3f1-46f9-ab6d-f1222e30345c)
+
+O filtro por preferências fica em `ItemCardapio.atende(prefs)` e a categoria vem de `getCategoria()`, redefinido por `PratoPrincipal`, `Acompanhamento` e `Sobremesa` (Polymorphism). A regra do limite do plano fica em `Pedido`, que consulta `PlanoAssinatura.getLimitePor(categoria)` e lança `LimiteRefeicoesExcedidoException` (FA2). O controlador chama `assinatura.adicionarItemAoPedido(...)` em vez de navegar até o pedido, respeitando a Lei de Demeter.
+
+
+### Cenário 4 — Endereço de entrega
+
+*Corresponde ao diagrama de sequência **DS4***
+
+![Endereço de entrega](https://github.com/user-attachments/assets/21e7ea1c-30c6-40dc-b25b-1ea53d4c9b09)
+
+`Endereco` é um objeto de valor imutável que valida os próprios campos no construtor. A transição de status fica concentrada em `Assinatura.aguardarPagamento()`, que só autoriza a mudança se o pedido tiver prato principal e o endereço estiver preenchido — caso contrário lança `RegraNegocioException`.
+
+
+### Cenário 5 — Pagamento e confirmação
+
+*Corresponde ao diagrama de sequência **DS5***
+
+![Pagamento e confirmação](https://github.com/user-attachments/assets/751ca20b-06bc-4922-acd4-41f2ccdcae23)
+
+A operadora (ator secundário) é acessada pela interface `OperadoraCartao`, que devolve o DTO `RespostaAutorizacao`. `Assinatura.registrarPagamento()` concentra a regra de ativação e manda o `Pedido` se aprovar ou se cancelar. `GeradorProtocolo` é uma Pure Fabrication, e o resultado volta para a tela como o DTO imutável `ConfirmacaoAssinatura`, sem expor objetos de domínio mutáveis.
+
+
+---
+
 ## Princípios de Orientação a Objetos aplicados
 
 **Encapsulamento**
