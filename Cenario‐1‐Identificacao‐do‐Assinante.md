@@ -35,7 +35,7 @@ Telas deste cenário, na ordem: **Boas-vindas → Informar celular → Informar 
 
 ## 3. Diagrama de Sequência
 
-![DS1 – Identificar assinante](https://github.com/user-attachments/assets/d4cad077-c2a1-4d40-a03f-c70013fd5f8b)
+![DS1 – Identificar assinante](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/ds1-identificacao.png)
 
 **Como o diagrama responde ao cenário**
 
@@ -47,7 +47,7 @@ Telas deste cenário, na ordem: **Boas-vindas → Informar celular → Informar 
 
 ## 4. Diagrama de Classes de Projeto
 
-![DCP – Cenário 1](https://github.com/user-attachments/assets/c43f34e7-7c9b-4f0a-9027-a6aa2293a8ea)
+![DCP – Cenário 1](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-cenario1.png)
 
 **Classes de projeto novas identificadas neste cenário**
 
