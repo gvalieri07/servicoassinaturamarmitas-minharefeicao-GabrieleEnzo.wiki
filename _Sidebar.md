@@ -7,7 +7,12 @@
 - [Vídeo](https://youtu.be/PXIiA1WybWY)
 
 **N1 · Entrega 2**
-- [[Diagramas de Sequência|N1‐Entrega‐2‐Diagramas‐de‐Sequencia]]
-- [[Classes de Projeto|N1‐Entrega‐2‐Diagrama‐de‐Classes‐de‐Projeto]]
-- [[Implementação|N1‐Entrega‐2‐Implementacao]]
+- [[Classes de Domínio|N1‐Entrega‐2‐Diagrama‐de‐Classes‐de‐Dominio]]
 
+**N2 · Entrega 3**
+- [[Diagramas de Sequência|N2‐Entrega‐3‐Diagramas‐de‐Sequencia]]
+- [[Classes de Projeto|N2‐Entrega‐3‐Diagrama‐de‐Classes‐de‐Projeto]]
+
+**Complementar**
+- [[Implementação|N1‐Entrega‐2‐Implementacao]]
+- [[Vídeo da Entrega|N1‐Entrega‐2‐Video]]
