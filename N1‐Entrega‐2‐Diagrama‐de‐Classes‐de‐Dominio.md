@@ -10,7 +10,7 @@ Seguindo o roteiro da disciplina, o diagrama **não contém métodos, controlado
 
 ## Diagrama
 
-![Diagrama de Classes de Domínio](https://github.com/user-attachments/assets/64abbe55-4f45-4371-9411-d3c9f2fa8a06)
+![Diagrama de Classes de Domínio](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/diagrama-de-classes-de-dominio.png)
 
 <details>
 <summary>Código-fonte do diagrama (Mermaid)</summary>
