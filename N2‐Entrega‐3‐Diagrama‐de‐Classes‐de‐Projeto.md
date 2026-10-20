@@ -23,7 +23,7 @@ Dependências permitidas: `ui → controle → dominio / servico / persistencia`
 
 ## Vista 1 — Classes de domínio (projeto)
 
-![DCP – Domínio](https://github.com/user-attachments/assets/25178c56-f094-4f83-91a1-3b6653ddf321)
+![DCP – Domínio](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-1-dominio.png)
 
 **Relacionamentos**
 
@@ -197,7 +197,7 @@ Pagamento ..> CartaoCredito : mascara
 
 ## Vista 2 — Interface, controle, serviços e persistência
 
-![DCP – Controle e serviços](https://github.com/user-attachments/assets/e529702a-856f-4d5a-94db-49ed1bffec95)
+![DCP – Controle e serviços](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-2-controle-servicos.png)
 
 As classes marcadas com «domínio» estão detalhadas na Vista 1.
 
@@ -397,7 +397,7 @@ O enunciado pede um diagrama de classes de projeto **correspondente a cada cená
 
 *Corresponde ao diagrama de sequência **DS1***
 
-![Identificação do assinante](https://github.com/user-attachments/assets/c43f34e7-7c9b-4f0a-9027-a6aa2293a8ea)
+![Identificação do assinante](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-cenario1.png)
 
 O controlador recebe os estímulos `informarCelular` e `validarCodigo` e distribui: quem decide sobre o código é o próprio `CodigoConfirmacao` (Information Expert), que encapsula `tentativasInvalidas` e lança `TentativasEsgotadasException` na terceira falha. O envio de SMS passa pela interface `ServicoSMS`, de modo que trocar a implementação simulada por uma real não afeta nenhuma outra classe (Protected Variations).
 
@@ -406,7 +406,7 @@ O controlador recebe os estímulos `informarCelular` e `validarCodigo` e distrib
 
 *Corresponde ao diagrama de sequência **DS2***
 
-![Seleção de plano e registro de preferências](https://github.com/user-attachments/assets/5b985087-f442-4fb6-88ce-6d000ea37007)
+![Seleção de plano e registro de preferências](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-cenario2.png)
 
 A `Assinatura` é criada pelo controlador e, por ser quem compõe o pedido, é ela quem instancia o `Pedido` (Creator). Os valores categóricos viram enumerações: `Periodicidade`, `PreferenciaAlimentar` e `StatusAssinatura`. O construtor de `Assinatura` consulta `isCelularVerificado()`, o que impede pular a etapa anterior.
 
@@ -415,7 +415,7 @@ A `Assinatura` é criada pelo controlador e, por ser quem compõe o pedido, é e
 
 *Corresponde ao diagrama de sequência **DS3***
 
-![Montagem do pedido](https://github.com/user-attachments/assets/d3925665-d3f1-46f9-ab6d-f1222e30345c)
+![Montagem do pedido](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-cenario3.png)
 
 O filtro por preferências fica em `ItemCardapio.atende(prefs)` e a categoria vem de `getCategoria()`, redefinido por `PratoPrincipal`, `Acompanhamento` e `Sobremesa` (Polymorphism). A regra do limite do plano fica em `Pedido`, que consulta `PlanoAssinatura.getLimitePor(categoria)` e lança `LimiteRefeicoesExcedidoException` (FA2). O controlador chama `assinatura.adicionarItemAoPedido(...)` em vez de navegar até o pedido, respeitando a Lei de Demeter.
 
@@ -424,7 +424,7 @@ O filtro por preferências fica em `ItemCardapio.atende(prefs)` e a categoria ve
 
 *Corresponde ao diagrama de sequência **DS4***
 
-![Endereço de entrega](https://github.com/user-attachments/assets/21e7ea1c-30c6-40dc-b25b-1ea53d4c9b09)
+![Endereço de entrega](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-cenario4.png)
 
 `Endereco` é um objeto de valor imutável que valida os próprios campos no construtor. A transição de status fica concentrada em `Assinatura.aguardarPagamento()`, que só autoriza a mudança se o pedido tiver prato principal e o endereço estiver preenchido — caso contrário lança `RegraNegocioException`.
 
@@ -433,7 +433,7 @@ O filtro por preferências fica em `ItemCardapio.atende(prefs)` e a categoria ve
 
 *Corresponde ao diagrama de sequência **DS5***
 
-![Pagamento e confirmação](https://github.com/user-attachments/assets/751ca20b-06bc-4922-acd4-41f2ccdcae23)
+![Pagamento e confirmação](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-cenario5.png)
 
 A operadora (ator secundário) é acessada pela interface `OperadoraCartao`, que devolve o DTO `RespostaAutorizacao`. `Assinatura.registrarPagamento()` concentra a regra de ativação e manda o `Pedido` se aprovar ou se cancelar. `GeradorProtocolo` é uma Pure Fabrication, e o resultado volta para a tela como o DTO imutável `ConfirmacaoAssinatura`, sem expor objetos de domínio mutáveis.
 
