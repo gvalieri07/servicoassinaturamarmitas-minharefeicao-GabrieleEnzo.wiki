@@ -30,7 +30,7 @@ Telas deste cenário, na ordem: **Cadastro de endereço → Confirmação do end
 
 ## 3. Diagrama de Sequência
 
-![DS4 – Informar endereço de entrega](https://github.com/user-attachments/assets/c9d34c8e-18a5-4ef8-a512-685526908b39)
+![DS4 – Informar endereço de entrega](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/ds4-endereco.png)
 
 **Como o diagrama responde ao cenário**
 
@@ -42,7 +42,7 @@ Telas deste cenário, na ordem: **Cadastro de endereço → Confirmação do end
 
 ## 4. Diagrama de Classes de Projeto
 
-![DCP – Cenário 4](https://github.com/user-attachments/assets/21e7ea1c-30c6-40dc-b25b-1ea53d4c9b09)
+![DCP – Cenário 4](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/dcp-cenario4.png)
 
 **Classes de projeto novas identificadas neste cenário**
 
