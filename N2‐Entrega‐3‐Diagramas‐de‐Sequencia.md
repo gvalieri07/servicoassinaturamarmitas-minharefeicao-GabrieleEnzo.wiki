@@ -1,4 +1,6 @@
-# N1 · Entrega 2 — Diagramas de Sequência
+# N2 · Entrega 3 — Diagramas de Sequência
+
+Partem do [[Diagrama de Classes de Domínio (N1 · Entrega 2)|N1‐Entrega‐2‐Diagrama‐de‐Classes‐de‐Dominio]] e dão origem ao [[Diagrama de Classes de Projeto|N2‐Entrega‐3‐Diagrama‐de‐Classes‐de‐Projeto]].
 
 Os diagramas modelam as **operações de sistema** do caso de uso *Assinar Plano de Refeições*.
 Toda mensagem vinda da interface (`:TelaAssinatura`) passa pelo controlador de caso de uso
@@ -12,6 +14,27 @@ especialistas do domínio. Os fluxos alternativos aparecem em fragmentos `alt`/`
 | DS3 – Selecionar refeições | 10 a 19 | FA2 (quantidade acima do plano) |
 | DS4 – Informar endereço | 20 a 23 | — |
 | DS5 – Pagamento e confirmação | 24 a 31 | FA3 (pagamento não autorizado / desistência) |
+
+### Estímulos do ator e operações de sistema
+
+Cada estímulo gerado pelo **Assinante** (ou pelo ator secundário **Operadora de Cartão**) corresponde a uma operação de sistema recebida pelo controlador `:AssinarPlanoController`.
+
+| # | Estímulo do ator | Operação de sistema | Resposta do sistema | Diagrama |
+|---|---|---|---|---|
+| 1 | Informa o número de celular | `informarCelular(celular)` | Gera e envia o código por SMS | DS1 |
+| 2 | Informa o código recebido | `validarCodigo(codigo)` | Valida o código / informa tentativas restantes | DS1 |
+| 3 | Solicita novo código | `solicitarNovoCodigo()` | Gera e reenvia o código | DS1 (FA1.5) |
+| 4 | Pede a lista de planos | `listarPlanos()` | Exibe planos disponíveis | DS2 |
+| 5 | Seleciona um plano | `selecionarPlano(idPlano)` | Cria a assinatura e o pedido | DS2 |
+| 6 | Informa preferências alimentares | `registrarPreferencias(prefs)` | Registra as preferências do assinante | DS2 |
+| 7 | Pede os itens de uma categoria | `listarItens(categoria)` | Exibe itens compatíveis com as preferências | DS3 |
+| 8 | Escolhe item e quantidade | `adicionarAoPedido(codigo, qtd)` | Adiciona ao pedido ou acusa limite excedido | DS3 (FA2) |
+| 9 | Pede o resumo do pedido | `obterPedido()` | Exibe a composição do pedido | DS3 |
+| 10 | Informa o endereço de entrega | `informarEndereco(endereco)` | Armazena o endereço e muda o status | DS4 |
+| 11 | Informa os dados do cartão | `pagar(numero, titular, validade, cvv)` | Autoriza na operadora e confirma a assinatura | DS5 |
+| 12 | Desiste após recusa do pagamento | `desistirDaAssinatura()` | Encerra a assinatura sem ativação | DS5 (FA3.6) |
+
+**Distribuição de responsabilidades (GRASP):** o controlador **não** executa regras de negócio — ele apenas recebe o estímulo e redistribui as mensagens para o objeto *especialista* da informação: `CodigoConfirmacao` (tentativas), `Cardapio`/`ItemCardapio` (filtro por preferências), `Pedido`/`PlanoAssinatura` (limite de refeições), `Assinatura` (ciclo de vida e valor total).
 
 ---
 
