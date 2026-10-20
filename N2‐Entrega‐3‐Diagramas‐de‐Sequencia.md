@@ -40,7 +40,7 @@ Cada estímulo gerado pelo **Assinante** (ou pelo ator secundário **Operadora d
 
 ## DS1 – Identificar assinante (passos 1–4) + FA1
 
-![DS1](https://github.com/user-attachments/assets/d4cad077-c2a1-4d40-a03f-c70013fd5f8b)
+![DS1](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/ds1-identificacao.png)
 
 **Decisões de projeto**
 - `CodigoConfirmacao` é o *especialista* na regra de tentativas: guarda o valor e o contador e decide
@@ -109,7 +109,7 @@ sequenceDiagram
 
 ## DS2 – Selecionar plano e registrar preferências (passos 5–9)
 
-![DS2](https://github.com/user-attachments/assets/107010ec-c4b9-470f-ae6c-a54b2912ac50)
+![DS2](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/ds2-plano-preferencias.png)
 
 **Decisões de projeto**
 - `Assinatura` é criada pelo controlador quando o plano é confirmado e **cria o seu `Pedido`**
@@ -162,7 +162,7 @@ sequenceDiagram
 
 ## DS3 – Selecionar pratos, acompanhamentos e sobremesas (passos 10–19) + FA2
 
-![DS3](https://github.com/user-attachments/assets/0411ffbb-15ba-4795-97e1-7d88323de666)
+![DS3](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/ds3-selecao-refeicoes.png)
 
 **Decisões de projeto**
 - `ItemCardapio.atende(prefs)` decide se o item serve às preferências (*Information Expert*);
@@ -232,7 +232,7 @@ sequenceDiagram
 
 ## DS4 – Informar endereço de entrega (passos 20–23)
 
-![DS4](https://github.com/user-attachments/assets/c9d34c8e-18a5-4ef8-a512-685526908b39)
+![DS4](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/ds4-endereco.png)
 
 **Decisões de projeto**
 - `Endereco` é um *objeto de valor* imutável que valida os próprios dados (CEP, UF, obrigatórios).
@@ -278,7 +278,7 @@ sequenceDiagram
 
 ## DS5 – Efetuar pagamento e confirmar assinatura (passos 24–31) + FA3
 
-![DS5](https://github.com/user-attachments/assets/a3b04451-1ea4-479d-ab2c-b28d4923c052)
+![DS5](https://raw.githubusercontent.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/main/docs/diagramas/ds5-pagamento.png)
 
 **Decisões de projeto**
 - A Operadora de Cartão (ator secundário) é acessada pela interface `OperadoraCartao`.
