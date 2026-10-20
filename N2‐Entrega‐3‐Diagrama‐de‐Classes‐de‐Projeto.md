@@ -1,6 +1,8 @@
-# N1 · Entrega 2 — Diagrama de Classes de Projeto
+# N2 · Entrega 3 — Diagrama de Classes de Projeto
 
-O Diagrama de Classes de Projeto (DCP) evolui o modelo conceitual da Entrega 1 (classes candidatas) acrescentando
+Derivado dos [[Diagramas de Sequência|N2‐Entrega‐3‐Diagramas‐de‐Sequencia]] e do [[Diagrama de Classes de Domínio|N1‐Entrega‐2‐Diagrama‐de‐Classes‐de‐Dominio]].
+
+O Diagrama de Classes de Projeto (DCP) evolui o modelo conceitual da **N1 · Entrega 2** (classes de domínio) acrescentando
 **tipos, visibilidade, métodos (vindos dos diagramas de sequência), navegabilidade** e as classes de
 software necessárias para a implementação (controlador, serviços, repositórios e tela).
 Para ficar legível, ele é apresentado em duas vistas.
@@ -326,6 +328,58 @@ RepositorioAssinaturas o-- "0..*" Assinatura
 
 ---
 
+## Mapeamento: mensagens dos Diagramas de Sequência → métodos das classes de projeto
+
+Cada método abaixo existe porque uma mensagem foi trocada em algum diagrama de sequência.
+
+| Mensagem no DS | Classe que recebe | Método na classe de projeto | DS |
+|---|---|---|---|
+| `informarCelular(celular)` | `AssinarPlanoController` | `+informarCelular(String)` | DS1 |
+| `buscarPorCelular(celular)` | `RepositorioAssinantes` | `+buscarPorCelular(String)` | DS1 |
+| `gerar(random)` | `CodigoConfirmacao` | `+gerar(Random)` *(estático)* | DS1 |
+| `gerarMensagemSMS()` | `CodigoConfirmacao` | `+gerarMensagemSMS()` | DS1 |
+| `enviar(celular, mensagem)` | `ServicoSMS` *(interface)* | `+enviar(String, String)` | DS1 |
+| `validar(codigo)` | `CodigoConfirmacao` | `+validar(String)` | DS1 |
+| `getTentativasRestantes()` | `CodigoConfirmacao` | `+getTentativasRestantes()` | DS1 (FA1) |
+| `confirmarCelular()` | `Assinante` | `+confirmarCelular()` | DS1 |
+| `listarDisponiveis()` | `RepositorioPlanos` | `+listarDisponiveis()` | DS2 |
+| `buscarPorId(idPlano)` | `RepositorioPlanos` | `+buscarPorId(int)` | DS2 |
+| `«create» new Assinatura(a, p)` | `Assinatura` | construtor | DS2 |
+| `registrarPreferencias(prefs)` | `Assinante` | `+registrarPreferencias(Set)` | DS2 |
+| `listarDisponiveis(categoria, prefs)` | `Cardapio` | `+listarDisponiveis(CategoriaItem, Set)` | DS3 |
+| `atende(prefs)` | `ItemCardapio` | `+atende(Set)` | DS3 |
+| `getCategoria()` | `ItemCardapio` *(abstrato)* | `+getCategoria()` *(polimórfico)* | DS3 |
+| `buscarPorCodigo(codigo)` | `Cardapio` | `+buscarPorCodigo(String)` | DS3 |
+| `adicionarItemAoPedido(item, qtd)` | `Assinatura` | `+adicionarItemAoPedido(ItemCardapio, int)` | DS3 |
+| `adicionarItem(item, qtd)` | `Pedido` | `+adicionarItem(ItemCardapio, int)` | DS3 |
+| `getLimitePor(categoria)` | `PlanoAssinatura` | `+getLimitePor(CategoriaItem)` | DS3 (FA2) |
+| `getQuantidadeSelecionada(categoria)` | `Pedido` | `+getQuantidadeSelecionada(CategoriaItem)` | DS3 |
+| `«create» new Endereco(...)` | `Endereco` | construtor com validação | DS4 |
+| `definirEnderecoEntrega(e)` | `Assinante` | `+definirEnderecoEntrega(Endereco)` | DS4 |
+| `aguardarPagamento()` | `Assinatura` | `+aguardarPagamento()` | DS4 |
+| `possuiPratoPrincipal()` | `Pedido` | `+possuiPratoPrincipal()` | DS4 |
+| `calcularValorTotal()` | `Assinatura` | `+calcularValorTotal()` | DS5 |
+| `autorizar(cartao, valor)` | `OperadoraCartao` *(interface)* | `+autorizar(CartaoCredito, BigDecimal)` | DS5 |
+| `registrarPagamento(pg)` | `Assinatura` | `+registrarPagamento(Pagamento)` | DS5 |
+| `aprovar()` / `cancelar()` | `Pedido` | `~aprovar()` / `~cancelar()` | DS5 |
+| `gerar()` | `GeradorProtocolo` | `+gerar()` | DS5 |
+| `de(as)` | `ConfirmacaoAssinatura` | `~de(Assinatura)` *(estático)* | DS5 |
+| `encerrarSemAtivacao()` | `Assinatura` | `+encerrarSemAtivacao()` | DS5 (FA3.6) |
+
+### Classes de projeto novas (não existem no diagrama de domínio)
+
+| Classe | Estereótipo / padrão | Por que surgiu a partir do diagrama de sequência |
+|---|---|---|
+| `AssinarPlanoController` | **Controlador** (GRASP Controller) | Recebe todos os estímulos do ator e redistribui as mensagens |
+| `TelaAssinatura` | Fronteira (UI) | Origem dos estímulos; não contém regra de negócio |
+| `Cardapio` | **Collection** | Precisa filtrar e buscar itens por categoria e preferência (DS3) |
+| `RepositorioPlanos`, `RepositorioAssinantes`, `RepositorioAssinaturas` | **Collections / Pure Fabrication** | Guardar e recuperar objetos não é papel das classes de domínio |
+| `ServicoSMS`, `OperadoraCartao` | **Interfaces de serviço** (Indirection / Protected Variations) | Fronteira com os sistemas externos acionados no DS1 e no DS5 |
+| `GeradorProtocolo` | **Processador / Pure Fabrication** | Gerar o número de protocolo não pertence a nenhuma classe do domínio (DS5) |
+| `RespostaAutorizacao`, `ConfirmacaoAssinatura` | **DTO** | Transportam o resultado da operadora e da confirmação sem expor objetos de domínio |
+
+---
+
 ## Princípios de Orientação a Objetos aplicados
 
 **Encapsulamento**
@@ -353,9 +407,9 @@ RepositorioAssinaturas o-- "0..*" Assinatura
 
 ---
 
-## Rastreabilidade: Domínio (Entrega 1) → Projeto (Entrega 2)
+## Rastreabilidade: Domínio (N1 · Entrega 2) → Projeto (N2 · Entrega 3)
 
-| Classe conceitual (Entrega 1) | Classe de projeto (Entrega 2) | O que mudou |
+| Classe de domínio (N1 · Entrega 2) | Classe de projeto (N2 · Entrega 3) | O que mudou |
 |---|---|---|
 | Assinante | `Assinante` | + métodos `confirmarCelular`, `registrarPreferencias`, `definirEnderecoEntrega` |
 | Código de Confirmação | `CodigoConfirmacao` | + regra de 3 tentativas encapsulada |
@@ -369,4 +423,4 @@ RepositorioAssinaturas o-- "0..*" Assinatura
 | Operadora de Cartão (ator) | `OperadoraCartao` (interface) | fronteira com o sistema externo |
 | — | `AssinarPlanoController`, `TelaAssinatura`, repositórios, `GeradorProtocolo`, `ServicoSMS` | classes de software introduzidas no projeto |
 
-> Ajuste os nomes da coluna "Classe conceitual" para ficarem idênticos à lista de classes candidatas publicada na Entrega 1.
+
