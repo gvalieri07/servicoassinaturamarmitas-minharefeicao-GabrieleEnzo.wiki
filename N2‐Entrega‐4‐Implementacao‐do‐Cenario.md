@@ -1,6 +1,7 @@
 # N2 · Entrega 4 — Implementação do Cenário do Caso de Uso
 
 **Caso de uso:** Assinar Plano de Refeições · **Ator principal:** Assinante · **Ator secundário:** Operadora de Cartão de Crédito
+
 **Objetivo da entrega:** traduzir o modelo dinâmico do sistema (os diagramas de sequência da [Entrega 3](https://github.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/wiki/N2%E2%80%90Entrega%E2%80%903%E2%80%90Diagramas%E2%80%90de%E2%80%90Sequencia)) em código Java, mantendo a correspondência entre o que foi modelado e o que foi implementado.
 
 | O que o enunciado pede | Onde está nesta entrega |
