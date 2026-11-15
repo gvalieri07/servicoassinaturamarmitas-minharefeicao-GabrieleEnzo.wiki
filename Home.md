@@ -52,6 +52,16 @@ Cada cenário tem a sua própria seção, com o cenário descrito, o protótipo,
 
 ---
 
+## N2 · Entrega 4 — Implementação do Cenário do Caso de Uso
+
+Tradução dos modelos de projeto para código Java: objetos **fronteira**, **controle** e **entidade (domínio)**, com **persistência em arquivos de texto** e os fluxos principal, FA1, FA2 e FA3 em execução.
+
+➡️ **[Implementação do Cenário do Caso de Uso](https://github.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/wiki/N2%E2%80%90Entrega%E2%80%904%E2%80%90Implementacao%E2%80%90do%E2%80%90Cenario)** — arquitetura, correspondência UML → Java, persistência, evidências de execução, testes e roteiro do vídeo
+
+- Código-fonte: [`src/`](https://github.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo/tree/main/src) · instruções de execução no [README](https://github.com/gvalieri07/servicoassinaturamarmitas-minharefeicao-GabrieleEnzo#readme)
+
+---
+
 ## Autoavaliação
 
 ➡️ **[[Checklist de Autoavaliação|Checklist‐de‐Autoavaliacao]]** — uma cópia preenchida por cenário, com as evidências linkadas.
