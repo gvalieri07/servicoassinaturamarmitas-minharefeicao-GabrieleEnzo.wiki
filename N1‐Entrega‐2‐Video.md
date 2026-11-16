@@ -1,6 +1,6 @@
 # N1 · Entrega 2 — Vídeo explicativo
 
-▶️ **Link do vídeo:** _em breve — o vídeo ainda será gravado_
+▶️ **Link do vídeo:** <https://youtu.be/U07aJ_anCTo>
 
 ## Conteúdo do vídeo
 
