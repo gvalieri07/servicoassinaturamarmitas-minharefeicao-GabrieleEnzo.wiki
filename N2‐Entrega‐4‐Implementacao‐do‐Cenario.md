@@ -271,7 +271,7 @@ java -cp build/classes br.mackenzie.minharefeicao.TestePersistencia    # 5 teste
 
 ## 8. Vídeo da entrega
 
-🎥 _(link a ser incluído)_
+🎥 **Link do vídeo:** <https://youtu.be/U07aJ_anCTo>
 
 Roteiro sugerido (≈ 8 min):
 
